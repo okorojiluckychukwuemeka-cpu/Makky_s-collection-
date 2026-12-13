@@ -1,0 +1,266 @@
+/* SmokeHub - Website Styling */
+
+:root {
+    --smoke-bg: #111412;
+    --smoke-surface: #1b201d;
+    --smoke-text: #f3f5f2;
+    --smoke-muted: #a7b0aa;
+    --smoke-accent: #b7df72;
+    --smoke-border: rgba(255, 255, 255, 0.12);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color-scheme: dark;
+    color: var(--smoke-text);
+    background: var(--smoke-bg);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    margin: 0;
+    background: var(--smoke-bg);
+    color: var(--smoke-text);
+    line-height: 1.6;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--smoke-accent);
+    outline-offset: 3px;
+}
+
+.container {
+    width: min(1120px, calc(100% - 40px));
+    margin-inline: auto;
+}
+
+.site-header {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    border-bottom: 1px solid var(--smoke-border);
+    background: rgba(17, 20, 18, 0.94);
+    backdrop-filter: blur(12px);
+}
+
+.site-header__inner,
+.site-nav,
+.site-header__actions {
+    display: flex;
+    align-items: center;
+}
+
+.site-header__inner {
+    min-height: 72px;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+}
+
+.brand span,
+.site-nav a[aria-current="page"] {
+    color: var(--smoke-accent);
+}
+
+.site-nav {
+    gap: 26px;
+    color: var(--smoke-muted);
+    font-size: 0.92rem;
+}
+
+.site-nav a:hover {
+    color: var(--smoke-text);
+}
+
+.button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--smoke-accent);
+    color: #17200f;
+    font-weight: 700;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    background: #c9ed8e;
+}
+
+.button--secondary {
+    border-color: var(--smoke-border);
+    background: transparent;
+    color: var(--smoke-text);
+}
+
+.hero {
+    padding: clamp(72px, 12vw, 144px) 0;
+    background: radial-gradient(ellipse at 82% 45%, rgba(183, 223, 114, 0.14), transparent 38%);
+}
+
+.hero__content {
+    max-width: 680px;
+}
+
+.eyebrow {
+    margin: 0 0 14px;
+    color: var(--smoke-accent);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.hero h1,
+.section-title {
+    margin: 0;
+    font-size: clamp(2.4rem, 6vw, 4.7rem);
+    letter-spacing: -0.06em;
+    line-height: 1.05;
+}
+
+.hero__description,
+.section-description {
+    max-width: 560px;
+    color: var(--smoke-muted);
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.section {
+    padding: 72px 0;
+}
+
+.section--muted {
+    background: #151a17;
+}
+
+.section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 28px;
+}
+
+.card {
+    overflow: hidden;
+    border: 1px solid var(--smoke-border);
+    border-radius: 14px;
+    background: var(--smoke-surface);
+}
+
+.card__image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.card__body {
+    padding: 20px;
+}
+
+.card__title {
+    margin: 0 0 8px;
+}
+
+.card__text {
+    margin: 0;
+    color: var(--smoke-muted);
+}
+
+.site-footer {
+    padding: 32px 0;
+    border-top: 1px solid var(--smoke-border);
+    color: var(--smoke-muted);
+}
+
+@media (max-width: 760px) {
+    .site-header__inner {
+        flex-wrap: wrap;
+        padding-block: 12px;
+    }
+
+    .site-nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 18px;
+        overflow-x: auto;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .container {
+        width: calc(100% - 28px);
+    }
+
+    .site-nav {
+        justify-content: flex-start;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 56px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
